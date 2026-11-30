@@ -1,0 +1,47 @@
+[
+  {
+    "sample_id": "SAMPLE-001",
+    "source_format": "academic_flat_v1",
+    "payload": {
+      "message_id": "MSG-2026-001",
+      "student_id": "20260001",
+      "student_name": "Nguyen Van An",
+      "student_email": "an.nguyen@example.edu.vn",
+      "course_id": "INT101",
+      "credits": 3,
+      "registered_at": "2026-11-30T09:15:00+07:00"
+    }
+  },
+  {
+    "sample_id": "SAMPLE-002",
+    "source_format": "academic_nested_v2",
+    "payload": {
+      "message_id": "MSG-2026-002",
+      "student": {
+        "id": "20260002",
+        "name": "Tran Thi Binh",
+        "email": "binh.tran@example.edu.vn"
+      },
+      "enrollment": {
+        "course": {
+          "code": "DBI202",
+          "credit_count": 4
+        },
+        "registered_at": "2026-11-30T10:20:00+07:00"
+      }
+    }
+  },
+  {
+    "sample_id": "SAMPLE-003",
+    "source_format": "academic_localized_v1",
+    "payload": {
+      "message_id": "MSG-2026-003",
+      "ma_sv": "20260003",
+      "ho_ten": "Le Quoc Cuong",
+      "email_sv": "cuong.le@example.edu.vn",
+      "ma_hp": "NET203",
+      "so_tin_chi": 3,
+      "ngay_dang_ky": "2026-11-30T13:45:00+07:00"
+    }
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "INT101": {
+    "course_name": "Nhap mon Tich hop he thong",
+    "unit_price": 450000,
+    "currency": "VND"
+  },
+  "DBI202": {
+    "course_name": "Co so du lieu nang cao",
+    "unit_price": 520000,
+    "currency": "VND"
+  },
+  "NET203": {
+    "course_name": "Mang may tinh",
+    "unit_price": 480000,
+    "currency": "VND"
+  }
+}
