@@ -1,0 +1,60 @@
+# Sổ ghi nhận của Finance sau kịch bản 2a và 2b
+# GET http://127.0.0.1:8765/finance/tuition-charges
+# HTTP 200
+
+{
+  "count": 3,
+  "items": [
+    {
+      "received_at": "2026-12-04T12:30:50+00:00",
+      "message": {
+        "event_type": "tuition.charge_requested",
+        "message_id": "MSG-2026-001",
+        "payload": {
+          "student_id": "20260001",
+          "course_id": "INT101",
+          "course_name": "Nhap mon Tich hop he thong",
+          "credits": 3,
+          "unit_price": 450000,
+          "currency": "VND",
+          "tuition_amount": 1350000,
+          "registered_at": "2026-11-30T09:15:00+07:00"
+        }
+      }
+    },
+    {
+      "received_at": "2026-12-04T12:30:50+00:00",
+      "message": {
+        "event_type": "tuition.charge_requested",
+        "message_id": "MSG-2026-002",
+        "payload": {
+          "student_id": "20260002",
+          "course_id": "DBI202",
+          "course_name": "Co so du lieu nang cao",
+          "credits": 4,
+          "unit_price": 520000,
+          "currency": "VND",
+          "tuition_amount": 2080000,
+          "registered_at": "2026-11-30T10:20:00+07:00"
+        }
+      }
+    },
+    {
+      "received_at": "2026-12-04T12:30:50+00:00",
+      "message": {
+        "event_type": "tuition.charge_requested",
+        "message_id": "MSG-2026-003",
+        "payload": {
+          "student_id": "20260003",
+          "course_id": "NET203",
+          "course_name": "Mang may tinh",
+          "credits": 3,
+          "unit_price": 480000,
+          "currency": "VND",
+          "tuition_amount": 1440000,
+          "registered_at": "2026-11-30T13:45:00+07:00"
+        }
+      }
+    }
+  ]
+}

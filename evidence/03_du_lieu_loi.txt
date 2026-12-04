@@ -1,0 +1,83 @@
+# Kịch bản 3 - Dữ liệu lỗi: thiếu trường, sai kiểu, không có đơn giá, trùng ID
+# Lệnh: python -m src.main --input data/test_scenarios.json --finance-url http://127.0.0.1:8765
+# Exit code: 0
+
+2026-12-04 19:30:51 | INFO    | START input=test_scenarios.json prices=course_prices.json messages=11
+2026-12-04 19:30:51 | INFO    | RECEIVED sample=TC-01-VALID-FLAT format=academic_flat_v1
+2026-12-04 19:30:51 | INFO    | NORMALIZED msg=MSG-TC-01 student=20260101 course=INT101 credits=3
+2026-12-04 19:30:51 | INFO    | ENRICHED msg=MSG-TC-01 unit_price=450000 VND tuition=1350000
+2026-12-04 19:30:51 | INFO    | FILTERED msg=MSG-TC-01 payload_fields=8
+2026-12-04 19:30:51 | INFO    | OK sample=TC-01-VALID-FLAT msg=MSG-TC-01
+2026-12-04 19:30:51 | INFO    | RECEIVED sample=TC-02-MISSING-STUDENT-ID format=academic_flat_v1
+2026-12-04 19:30:51 | ERROR   | REJECTED sample=TC-02-MISSING-STUDENT-ID stage=Normalizer reason=[TC-02-MISSING-STUDENT-ID] Thiếu trường bắt buộc 'student_id' (-> student_id)
+2026-12-04 19:30:51 | INFO    | RECEIVED sample=TC-03-MISSING-COURSE-CODE format=academic_nested_v2
+2026-12-04 19:30:51 | ERROR   | REJECTED sample=TC-03-MISSING-COURSE-CODE stage=Normalizer reason=[TC-03-MISSING-COURSE-CODE] Thiếu trường bắt buộc 'enrollment.course.code' (-> course_id)
+2026-12-04 19:30:51 | INFO    | RECEIVED sample=TC-04-CREDITS-ZERO format=academic_localized_v1
+2026-12-04 19:30:51 | ERROR   | REJECTED sample=TC-04-CREDITS-ZERO stage=Normalizer reason=[TC-04-CREDITS-ZERO] 'so_tin_chi' phải là số nguyên dương, nhận được 0
+2026-12-04 19:30:51 | INFO    | RECEIVED sample=TC-05-CREDITS-STRING format=academic_flat_v1
+2026-12-04 19:30:51 | ERROR   | REJECTED sample=TC-05-CREDITS-STRING stage=Normalizer reason=[TC-05-CREDITS-STRING] 'credits' phải là số nguyên, nhận được '3'
+2026-12-04 19:30:51 | INFO    | RECEIVED sample=TC-06-COURSE-NOT-IN-PRICE-LIST format=academic_flat_v1
+2026-12-04 19:30:51 | INFO    | NORMALIZED msg=MSG-TC-06 student=20260106 course=ABC999 credits=3
+2026-12-04 19:30:51 | ERROR   | REJECTED sample=TC-06-COURSE-NOT-IN-PRICE-LIST stage=Enricher reason=[MSG-TC-06] Khong tim thay don gia: ABC999
+2026-12-04 19:30:51 | INFO    | RECEIVED sample=TC-07-UNSUPPORTED-FORMAT format=academic_xml_v1
+2026-12-04 19:30:51 | ERROR   | REJECTED sample=TC-07-UNSUPPORTED-FORMAT stage=Normalizer reason=[TC-07-UNSUPPORTED-FORMAT] source_format 'academic_xml_v1' không được hỗ trợ. Chỉ hỗ trợ: academic_flat_v1, academic_nested_v2, academic_localized_v1
+2026-12-04 19:30:51 | INFO    | RECEIVED sample=TC-08-BAD-DATE format=academic_localized_v1
+2026-12-04 19:30:51 | ERROR   | REJECTED sample=TC-08-BAD-DATE stage=Normalizer reason=[TC-08-BAD-DATE] 'ngay_dang_ky' = '01/12/2026' không đúng định dạng ISO 8601
+2026-12-04 19:30:51 | INFO    | RECEIVED sample=TC-09-MISSING-MESSAGE-ID format=academic_flat_v1
+2026-12-04 19:30:51 | ERROR   | REJECTED sample=TC-09-MISSING-MESSAGE-ID stage=Normalizer reason=[TC-09-MISSING-MESSAGE-ID] Thiếu trường bắt buộc 'message_id' (-> message_id)
+2026-12-04 19:30:51 | INFO    | RECEIVED sample=TC-10-VALID-NESTED-NO-NAME-EMAIL format=academic_nested_v2
+2026-12-04 19:30:51 | INFO    | NORMALIZED msg=MSG-TC-10 student=20260110 course=DBI202 credits=2
+2026-12-04 19:30:51 | INFO    | ENRICHED msg=MSG-TC-10 unit_price=520000 VND tuition=1040000
+2026-12-04 19:30:51 | INFO    | FILTERED msg=MSG-TC-10 payload_fields=8
+2026-12-04 19:30:51 | INFO    | OK sample=TC-10-VALID-NESTED-NO-NAME-EMAIL msg=MSG-TC-10
+2026-12-04 19:30:51 | INFO    | RECEIVED sample=TC-11-DUPLICATE-OF-TC-01 format=academic_localized_v1
+2026-12-04 19:30:51 | INFO    | NORMALIZED msg=MSG-TC-01 student=20260101 course=INT101 credits=3
+2026-12-04 19:30:51 | INFO    | ENRICHED msg=MSG-TC-01 unit_price=450000 VND tuition=1350000
+2026-12-04 19:30:51 | INFO    | FILTERED msg=MSG-TC-01 payload_fields=8
+2026-12-04 19:30:51 | ERROR   | REJECTED sample=TC-11-DUPLICATE-OF-TC-01 stage=DuplicateCheck reason=message_id 'MSG-TC-01' đã được xử lý trước đó trong lần chạy này
+2026-12-04 19:30:51 | INFO    | DONE total=11 ok=2 rejected=9
+2026-12-04 19:30:51 | INFO    | SENT msg=MSG-TC-01 http=201 status=accepted
+2026-12-04 19:30:51 | INFO    | SENT msg=MSG-TC-10 http=201 status=accepted
+
+=== TÓM TẮT ===
+Đầu vào: 11 | Chuẩn hóa thành công: 2 | Bị từ chối: 9
+  - TC-02-MISSING-STUDENT-ID [Normalizer] [TC-02-MISSING-STUDENT-ID] Thiếu trường bắt buộc 'student_id' (-> student_id)
+  - TC-03-MISSING-COURSE-CODE [Normalizer] [TC-03-MISSING-COURSE-CODE] Thiếu trường bắt buộc 'enrollment.course.code' (-> course_id)
+  - TC-04-CREDITS-ZERO [Normalizer] [TC-04-CREDITS-ZERO] 'so_tin_chi' phải là số nguyên dương, nhận được 0
+  - TC-05-CREDITS-STRING [Normalizer] [TC-05-CREDITS-STRING] 'credits' phải là số nguyên, nhận được '3'
+  - TC-06-COURSE-NOT-IN-PRICE-LIST [Enricher] [MSG-TC-06] Khong tim thay don gia: ABC999
+  - TC-07-UNSUPPORTED-FORMAT [Normalizer] [TC-07-UNSUPPORTED-FORMAT] source_format 'academic_xml_v1' không được hỗ trợ. Chỉ hỗ trợ: academic_flat_v1, academic_nested_v2, academic_localized_v1
+  - TC-08-BAD-DATE [Normalizer] [TC-08-BAD-DATE] 'ngay_dang_ky' = '01/12/2026' không đúng định dạng ISO 8601
+  - TC-09-MISSING-MESSAGE-ID [Normalizer] [TC-09-MISSING-MESSAGE-ID] Thiếu trường bắt buộc 'message_id' (-> message_id)
+  - TC-11-DUPLICATE-OF-TC-01 [DuplicateCheck] message_id 'MSG-TC-01' đã được xử lý trước đó trong lần chạy này
+Gửi Finance: accepted=2 duplicate=0 failed=0
+[
+  {
+    "event_type": "tuition.charge_requested",
+    "message_id": "MSG-TC-01",
+    "payload": {
+      "student_id": "20260101",
+      "course_id": "INT101",
+      "course_name": "Nhap mon Tich hop he thong",
+      "credits": 3,
+      "unit_price": 450000,
+      "currency": "VND",
+      "tuition_amount": 1350000,
+      "registered_at": "2026-12-01T08:00:00+07:00"
+    }
+  },
+  {
+    "event_type": "tuition.charge_requested",
+    "message_id": "MSG-TC-10",
+    "payload": {
+      "student_id": "20260110",
+      "course_id": "DBI202",
+      "course_name": "Co so du lieu nang cao",
+      "credits": 2,
+      "unit_price": 520000,
+      "currency": "VND",
+      "tuition_amount": 1040000,
+      "registered_at": "2026-12-01T08:40:00+07:00"
+    }
+  }
+]
