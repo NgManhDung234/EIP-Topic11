@@ -1,0 +1,72 @@
+# Kịch bản 2b - Chạy lại lần 2: Finance báo trùng, không ghi hai lần
+# Lệnh: python -m src.main --finance-url http://127.0.0.1:8765
+# Exit code: 0
+
+2026-12-04 19:30:50 | INFO    | START input=input_samples.json prices=course_prices.json messages=3
+2026-12-04 19:30:50 | INFO    | RECEIVED sample=SAMPLE-001 format=academic_flat_v1
+2026-12-04 19:30:50 | INFO    | NORMALIZED msg=MSG-2026-001 student=20260001 course=INT101 credits=3
+2026-12-04 19:30:50 | INFO    | ENRICHED msg=MSG-2026-001 unit_price=450000 VND tuition=1350000
+2026-12-04 19:30:50 | INFO    | FILTERED msg=MSG-2026-001 payload_fields=8
+2026-12-04 19:30:50 | INFO    | OK sample=SAMPLE-001 msg=MSG-2026-001
+2026-12-04 19:30:50 | INFO    | RECEIVED sample=SAMPLE-002 format=academic_nested_v2
+2026-12-04 19:30:50 | INFO    | NORMALIZED msg=MSG-2026-002 student=20260002 course=DBI202 credits=4
+2026-12-04 19:30:50 | INFO    | ENRICHED msg=MSG-2026-002 unit_price=520000 VND tuition=2080000
+2026-12-04 19:30:50 | INFO    | FILTERED msg=MSG-2026-002 payload_fields=8
+2026-12-04 19:30:50 | INFO    | OK sample=SAMPLE-002 msg=MSG-2026-002
+2026-12-04 19:30:50 | INFO    | RECEIVED sample=SAMPLE-003 format=academic_localized_v1
+2026-12-04 19:30:50 | INFO    | NORMALIZED msg=MSG-2026-003 student=20260003 course=NET203 credits=3
+2026-12-04 19:30:50 | INFO    | ENRICHED msg=MSG-2026-003 unit_price=480000 VND tuition=1440000
+2026-12-04 19:30:50 | INFO    | FILTERED msg=MSG-2026-003 payload_fields=8
+2026-12-04 19:30:50 | INFO    | OK sample=SAMPLE-003 msg=MSG-2026-003
+2026-12-04 19:30:50 | INFO    | DONE total=3 ok=3 rejected=0
+2026-12-04 19:30:50 | INFO    | SENT msg=MSG-2026-001 http=409 status=duplicate
+2026-12-04 19:30:50 | INFO    | SENT msg=MSG-2026-002 http=409 status=duplicate
+2026-12-04 19:30:50 | INFO    | SENT msg=MSG-2026-003 http=409 status=duplicate
+
+=== TÓM TẮT ===
+Đầu vào: 3 | Chuẩn hóa thành công: 3 | Bị từ chối: 0
+Gửi Finance: accepted=0 duplicate=3 failed=0
+[
+  {
+    "event_type": "tuition.charge_requested",
+    "message_id": "MSG-2026-001",
+    "payload": {
+      "student_id": "20260001",
+      "course_id": "INT101",
+      "course_name": "Nhap mon Tich hop he thong",
+      "credits": 3,
+      "unit_price": 450000,
+      "currency": "VND",
+      "tuition_amount": 1350000,
+      "registered_at": "2026-11-30T09:15:00+07:00"
+    }
+  },
+  {
+    "event_type": "tuition.charge_requested",
+    "message_id": "MSG-2026-002",
+    "payload": {
+      "student_id": "20260002",
+      "course_id": "DBI202",
+      "course_name": "Co so du lieu nang cao",
+      "credits": 4,
+      "unit_price": 520000,
+      "currency": "VND",
+      "tuition_amount": 2080000,
+      "registered_at": "2026-11-30T10:20:00+07:00"
+    }
+  },
+  {
+    "event_type": "tuition.charge_requested",
+    "message_id": "MSG-2026-003",
+    "payload": {
+      "student_id": "20260003",
+      "course_id": "NET203",
+      "course_name": "Mang may tinh",
+      "credits": 3,
+      "unit_price": 480000,
+      "currency": "VND",
+      "tuition_amount": 1440000,
+      "registered_at": "2026-11-30T13:45:00+07:00"
+    }
+  }
+]

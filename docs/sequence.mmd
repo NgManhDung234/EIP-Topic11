@@ -1,0 +1,23 @@
+sequenceDiagram
+  autonumber
+  participant A as Academic (file JSON)
+  participant AD as Integration Adapter
+  participant P as course_prices.json
+  participant F as Finance mô phỏng
+  A->>AD: Thông điệp đăng ký học phần (1 trong 3 định dạng)
+  Note over AD: Normalizer: chuẩn hóa về Canonical, kiểm tra trường bắt buộc
+  AD->>P: Content Enricher: tra đơn giá theo course_id
+  P-->>AD: course_name, unit_price, currency
+  Note over AD: tuition_amount = credits x unit_price
+  Note over AD: Content Filter: bỏ student_name, student_email, source_system
+  Note over AD: Output Check, chống trùng message_id
+  AD->>F: POST /finance/tuition-charges (tuition.charge_requested)
+  Note over F: Kiểm tra lại hợp đồng, ghi sổ
+  alt hợp lệ
+    F-->>AD: 201 accepted
+  else đã nhận trước đó
+    F-->>AD: 409 duplicate
+  else sai hợp đồng
+    F-->>AD: 422 rejected + danh sách lỗi
+  end
+  Note over AD,F: Finance không chạy: Adapter ghi DELIVERY_FAILED, retryable=true

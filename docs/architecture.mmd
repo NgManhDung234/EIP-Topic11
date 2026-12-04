@@ -1,0 +1,26 @@
+flowchart TB
+  subgraph ACA["Academic - nguồn, 3 định dạng thông điệp"]
+    direction LR
+    A1["academic_flat_v1<br/>JSON phẳng"]
+    A2["academic_nested_v2<br/>JSON lồng nhau"]
+    A3["academic_localized_v1<br/>tên trường tiếng Việt"]
+  end
+  subgraph ADP["Integration Adapter - src/main.py"]
+    N["1. Normalizer - TV1<br/>về Canonical Data Model"]
+    E["2. Content Enricher - TV2<br/>tra đơn giá, tính học phí"]
+    F["3. Content Filter - TV2<br/>bỏ tên, email, source_system"]
+    C["4. Output Check - TV3<br/>kiểm tra lần cuối, chống trùng ID"]
+    N --> E --> F --> C
+  end
+  P[("course_prices.json<br/>nguồn dữ liệu phụ")]
+  subgraph FIN["Finance mô phỏng - src/finance_service.py"]
+    direction LR
+    V["Đầu nhận HTTP<br/>kiểm tra lại hợp đồng"]
+    L[("Sổ ghi nhận<br/>học phí")]
+    V --> L
+  end
+  A1 --> N
+  A2 --> N
+  A3 --> N
+  P -. tra cứu .-> E
+  C == "HTTP POST JSON: tuition.charge_requested" ==> V

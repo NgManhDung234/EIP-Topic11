@@ -1,0 +1,17 @@
+# Kịch bản 4 - Gửi thẳng sang Finance những thông điệp sai hợp đồng (bỏ qua Adapter)
+# POST http://127.0.0.1:8765/finance/tuition-charges
+
+## 4a. tuition_amount sai (cộng thêm 1 đồng)
+HTTP 422: {"status": "rejected", "message_id": "MSG-DEMO-REJECT", "errors": ["payload.tuition_amount không bằng credits * unit_price (1350001 != 3 * 450000)"]}
+
+## 4b. lọt trường student_email vào payload
+HTTP 422: {"status": "rejected", "message_id": "MSG-DEMO-REJECT", "errors": ["payload có trường không được phép: student_email"]}
+
+## 4c. thiếu trường currency
+HTTP 422: {"status": "rejected", "message_id": "MSG-DEMO-REJECT", "errors": ["payload thiếu trường: currency"]}
+
+## 4d. event_type sai
+HTTP 422: {"status": "rejected", "message_id": "MSG-DEMO-REJECT", "errors": ["event_type phải là 'tuition.charge_requested', nhận được 'something.else'"]}
+
+## 4e. Thông điệp đúng (đối chứng)
+HTTP 201: {"status": "accepted", "message_id": "MSG-DEMO-REJECT"}

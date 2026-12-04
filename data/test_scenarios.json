@@ -1,0 +1,122 @@
+[
+  {
+    "sample_id": "TC-01-VALID-FLAT",
+    "source_format": "academic_flat_v1",
+    "payload": {
+      "message_id": "MSG-TC-01",
+      "student_id": "20260101",
+      "student_name": "Pham Minh Duc",
+      "student_email": "duc.pham@example.edu.vn",
+      "course_id": "INT101",
+      "credits": 3,
+      "registered_at": "2026-12-01T08:00:00+07:00"
+    }
+  },
+  {
+    "sample_id": "TC-02-MISSING-STUDENT-ID",
+    "source_format": "academic_flat_v1",
+    "payload": {
+      "message_id": "MSG-TC-02",
+      "student_name": "Vo Thi Lan",
+      "course_id": "INT101",
+      "credits": 3,
+      "registered_at": "2026-12-01T08:05:00+07:00"
+    }
+  },
+  {
+    "sample_id": "TC-03-MISSING-COURSE-CODE",
+    "source_format": "academic_nested_v2",
+    "payload": {
+      "message_id": "MSG-TC-03",
+      "student": {"id": "20260103", "name": "Hoang Gia Bao"},
+      "enrollment": {
+        "course": {"credit_count": 4},
+        "registered_at": "2026-12-01T08:10:00+07:00"
+      }
+    }
+  },
+  {
+    "sample_id": "TC-04-CREDITS-ZERO",
+    "source_format": "academic_localized_v1",
+    "payload": {
+      "message_id": "MSG-TC-04",
+      "ma_sv": "20260104",
+      "ma_hp": "NET203",
+      "so_tin_chi": 0,
+      "ngay_dang_ky": "2026-12-01T08:15:00+07:00"
+    }
+  },
+  {
+    "sample_id": "TC-05-CREDITS-STRING",
+    "source_format": "academic_flat_v1",
+    "payload": {
+      "message_id": "MSG-TC-05",
+      "student_id": "20260105",
+      "course_id": "DBI202",
+      "credits": "3",
+      "registered_at": "2026-12-01T08:20:00+07:00"
+    }
+  },
+  {
+    "sample_id": "TC-06-COURSE-NOT-IN-PRICE-LIST",
+    "source_format": "academic_flat_v1",
+    "payload": {
+      "message_id": "MSG-TC-06",
+      "student_id": "20260106",
+      "course_id": "ABC999",
+      "credits": 3,
+      "registered_at": "2026-12-01T08:25:00+07:00"
+    }
+  },
+  {
+    "sample_id": "TC-07-UNSUPPORTED-FORMAT",
+    "source_format": "academic_xml_v1",
+    "payload": {
+      "message_id": "MSG-TC-07"
+    }
+  },
+  {
+    "sample_id": "TC-08-BAD-DATE",
+    "source_format": "academic_localized_v1",
+    "payload": {
+      "message_id": "MSG-TC-08",
+      "ma_sv": "20260108",
+      "ma_hp": "INT101",
+      "so_tin_chi": 3,
+      "ngay_dang_ky": "01/12/2026"
+    }
+  },
+  {
+    "sample_id": "TC-09-MISSING-MESSAGE-ID",
+    "source_format": "academic_flat_v1",
+    "payload": {
+      "student_id": "20260109",
+      "course_id": "INT101",
+      "credits": 3,
+      "registered_at": "2026-12-01T08:35:00+07:00"
+    }
+  },
+  {
+    "sample_id": "TC-10-VALID-NESTED-NO-NAME-EMAIL",
+    "source_format": "academic_nested_v2",
+    "payload": {
+      "message_id": "MSG-TC-10",
+      "student": {"id": "20260110"},
+      "enrollment": {
+        "course": {"code": "DBI202", "credit_count": 2},
+        "registered_at": "2026-12-01T08:40:00+07:00"
+      }
+    }
+  },
+  {
+    "sample_id": "TC-11-DUPLICATE-OF-TC-01",
+    "source_format": "academic_localized_v1",
+    "payload": {
+      "message_id": "MSG-TC-01",
+      "ma_sv": "20260101",
+      "ma_hp": "INT101",
+      "so_tin_chi": 3,
+      "ngay_dang_ky": "2026-12-01T08:00:00+07:00"
+    }
+  }
+]

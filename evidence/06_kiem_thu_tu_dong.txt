@@ -1,0 +1,38 @@
+# Kịch bản 6 - Bộ kiểm thử tự động (unittest)
+# Lệnh: python -m unittest discover -v
+# Exit code: 0
+
+test_bad_date_and_unsupported_format_are_rejected (tests.test_pipeline.TestCanonicalAndRequiredFields.test_bad_date_and_unsupported_format_are_rejected) ... ok
+test_empty_required_field_is_rejected (tests.test_pipeline.TestCanonicalAndRequiredFields.test_empty_required_field_is_rejected) ... ok
+test_invalid_credits_are_rejected (tests.test_pipeline.TestCanonicalAndRequiredFields.test_invalid_credits_are_rejected) ... ok
+test_message_id_is_preserved_end_to_end (tests.test_pipeline.TestCanonicalAndRequiredFields.test_message_id_is_preserved_end_to_end) ... ok
+test_missing_required_field_is_rejected_at_normalizer (tests.test_pipeline.TestCanonicalAndRequiredFields.test_missing_required_field_is_rejected_at_normalizer) ... ok
+test_optional_name_and_email_may_be_missing (tests.test_pipeline.TestCanonicalAndRequiredFields.test_optional_name_and_email_may_be_missing) ... ok
+test_three_formats_give_same_canonical_structure (tests.test_pipeline.TestCanonicalAndRequiredFields.test_three_formats_give_same_canonical_structure) ... ok
+test_finance_message_has_no_personal_or_internal_fields (tests.test_pipeline.TestEnrichAndFilter.test_finance_message_has_no_personal_or_internal_fields) ... ok
+test_input_is_not_modified (tests.test_pipeline.TestEnrichAndFilter.test_input_is_not_modified) ... ok
+test_known_amounts (tests.test_pipeline.TestEnrichAndFilter.test_known_amounts) ... ok
+test_no_default_price_when_lookup_fails (tests.test_pipeline.TestEnrichAndFilter.test_no_default_price_when_lookup_fails) ... ok
+test_output_check_catches_tampered_message (tests.test_pipeline.TestEnrichAndFilter.test_output_check_catches_tampered_message) ... ok
+test_tuition_equals_credits_times_unit_price (tests.test_pipeline.TestEnrichAndFilter.test_tuition_equals_credits_times_unit_price) ... ok
+test_unknown_course_is_rejected_at_enricher (tests.test_pipeline.TestEnrichAndFilter.test_unknown_course_is_rejected_at_enricher) ... ok
+test_finance_rejects_inconsistent_amount (tests.test_pipeline.TestFinanceOverHttp.test_finance_rejects_inconsistent_amount) ... ok
+test_finance_rejects_leaked_personal_field (tests.test_pipeline.TestFinanceOverHttp.test_finance_rejects_leaked_personal_field) ... ok
+test_finance_rejects_missing_field_and_wrong_event_type (tests.test_pipeline.TestFinanceOverHttp.test_finance_rejects_missing_field_and_wrong_event_type) ... ok
+test_health_endpoint (tests.test_pipeline.TestFinanceOverHttp.test_health_endpoint) ... ok
+test_malformed_body_and_unknown_path (tests.test_pipeline.TestFinanceOverHttp.test_malformed_body_and_unknown_path) ... ok
+test_sending_twice_is_reported_as_duplicate_and_not_stored_twice (tests.test_pipeline.TestFinanceOverHttp.test_sending_twice_is_reported_as_duplicate_and_not_stored_twice) ... ok
+test_three_messages_are_accepted_and_stored (tests.test_pipeline.TestFinanceOverHttp.test_three_messages_are_accepted_and_stored) ... ok
+test_connection_refused_is_retryable_delivery_error (tests.test_pipeline.TestFinanceUnavailable.test_connection_refused_is_retryable_delivery_error) ... ok
+test_deliver_all_reports_every_failure_without_crashing (tests.test_pipeline.TestFinanceUnavailable.test_deliver_all_reports_every_failure_without_crashing) ... ok
+test_rejects_non_http_url (tests.test_pipeline.TestFinanceUnavailable.test_rejects_non_http_url) ... ok
+test_bad_message_does_not_stop_the_rest (tests.test_pipeline.TestPipeline.test_bad_message_does_not_stop_the_rest) ... ok
+test_default_samples_all_succeed (tests.test_pipeline.TestPipeline.test_default_samples_all_succeed) ... ok
+test_input_must_be_a_list_and_prices_an_object (tests.test_pipeline.TestPipeline.test_input_must_be_a_list_and_prices_an_object) ... ok
+test_load_json_file_errors_are_clear (tests.test_pipeline.TestPipeline.test_load_json_file_errors_are_clear) ... ok
+test_scenarios_each_fail_at_the_expected_stage (tests.test_pipeline.TestPipeline.test_scenarios_each_fail_at_the_expected_stage) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 11.785s
+
+OK
